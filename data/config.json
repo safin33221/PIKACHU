@@ -1,0 +1,8 @@
+{
+    "owner": "Safin",
+    "voice": true,
+    "security_mode": true,
+    "dashboard_auth_enabled": true,
+    "dashboard_token_env": "CYBERCORE_DASHBOARD_TOKEN",
+    "dashboard_token": ""
+}
