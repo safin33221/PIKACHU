@@ -7,13 +7,13 @@ def answer(question):
     owner = memory.get("owner", "Safin")
 
     if "your name" in question.lower():
-        return "I am CyberCore."
+        return "I am PIKACHU."
 
     if "owner" in question.lower():
         return f"My owner is {owner}."
 
     return (
-        "I can run local CyberCore commands right now. "
+        "I can run local PIKACHU commands right now. "
         "Try: youtube, google, wifi, battery, photo, lock, scan <target>, or security."
     )
 

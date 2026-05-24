@@ -12,7 +12,7 @@ class DashboardAuth:
 
     def token(self) -> str | None:
         config = self._read_config()
-        token_env = config.get("dashboard_token_env", "CYBERCORE_DASHBOARD_TOKEN")
+        token_env = config.get("dashboard_token_env", "PIKACHU_DASHBOARD_TOKEN")
         token = os.getenv(token_env) or config.get("dashboard_token")
         return token or None
 

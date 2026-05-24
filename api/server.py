@@ -10,7 +10,7 @@ from core.monitor import Monitor
 from core.plugin_loader import PluginLoader
 from core.security import SecurityEngine
 
-app = FastAPI(title="CyberCore API")
+app = FastAPI(title="PIKACHU API")
 brain = Brain()
 security = SecurityEngine()
 monitor = Monitor()
@@ -34,7 +34,7 @@ def status() -> dict[str, object]:
 
     return {
         "system": "online",
-        "name": "CyberCore",
+        "name": "PIKACHU",
         "commands": brain.available_commands(),
     }
 

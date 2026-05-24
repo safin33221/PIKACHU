@@ -1,8 +1,8 @@
-# CYBERCORE AGENT SYSTEM
+# PIKACHU AGENT SYSTEM
 
-You are working on CyberCore.
+You are working on PIKACHU.
 
-CyberCore is a modular AI automation and security platform.
+PIKACHU is a modular AI automation and security platform.
 
 Your job is NOT just to write code.
 Your job is to build scalable systems.
@@ -35,7 +35,7 @@ Avoid:
 
 # PROJECT STRUCTURE
 
-CyberCore/
+PIKACHU/
 
 core/
 Main system engine.
@@ -235,7 +235,7 @@ Always:
 
 # LONG TERM GOAL
 
-CyberCore should evolve into:
+PIKACHU should evolve into:
 
 - AI Operating Layer
 - Distributed Agent System

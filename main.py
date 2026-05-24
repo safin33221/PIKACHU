@@ -9,14 +9,15 @@ brain = Brain()
 security = SecurityEngine()
 memory = Memory()
 ui = Dashboard(brain.available_commands())
+last_output = "PIKACHU ready. Type help to see commands."
 
-voice.speak("CyberCore initialized")
+voice.speak("PIKACHU initialized")
 
 while True:
 
-    ui.render()
+    ui.render(last_output)
 
-    cmd = input("\nCyberCore > ").lower()
+    cmd = input("\nPIKACHU > ").lower()
 
     if cmd == "exit":
 
@@ -26,7 +27,8 @@ while True:
 
     elif cmd == "security":
 
-        security.activate()
+        result = security.activate()
+        last_output = result.get("message", "Security mode activated")
 
     elif cmd.startswith("remember "):
 
@@ -35,14 +37,21 @@ while True:
 
         if key and stored_value:
             memory.save(key.strip(), stored_value.strip())
-            voice.speak(f"Remembered {key.strip()}")
+            last_output = f"Remembered {key.strip()}"
+            voice.speak(last_output)
         else:
-            print("\nUsage: remember key=value")
+            last_output = "Usage: remember key=value"
+
+    elif cmd == "clear":
+
+        last_output = "Screen cleared."
 
     else:
 
         result = brain.process(cmd)
         if result.get("output"):
-            print(result["output"])
+            last_output = result["output"]
         elif result.get("message"):
-            print(result["message"])
+            last_output = result["message"]
+        else:
+            last_output = "Done"

@@ -7,11 +7,15 @@ from plugins.lock import lock_screen
 from plugins.scanner import network_scan
 from plugins.ai import answer
 from core.event_bus import event_bus
+from core.memory import Memory
+from core.monitor import Monitor
 from utils.logger import log
 
 class Brain:
 
     def __init__(self):
+        self.memory = Memory()
+        self.monitor = Monitor()
         self.commands = {
             "youtube": {
                 "description": "Open YouTube",
@@ -48,6 +52,18 @@ class Brain:
             "help": {
                 "description": "Show available commands",
                 "handler": lambda _cmd: self.help(),
+            },
+            "monitor": {
+                "description": "Show system monitoring snapshot",
+                "handler": lambda _cmd: self._monitor(),
+            },
+            "memory": {
+                "description": "Show saved memory",
+                "handler": lambda _cmd: self._memory(),
+            },
+            "logs": {
+                "description": "Show recent system logs",
+                "handler": lambda _cmd: self._logs(),
             },
         }
 
@@ -105,6 +121,44 @@ class Brain:
         response = answer(question)
         print(f"\nAI: {response}")
         return {"ok": True, "message": response, "output": response}
+
+    def _monitor(self):
+        snapshot = self.monitor.snapshot()
+        disk = snapshot["disk"]
+        memory = snapshot["memory"]
+        lines = [
+            "System Monitor",
+            f"OS: {snapshot['system']} {snapshot['release']}",
+            f"Python: {snapshot['python']}",
+            f"CPU cores: {snapshot['cpu']['count']}",
+            f"Disk: {disk['percent']}% used",
+        ]
+
+        if memory.get("available"):
+            lines.append(f"RAM: {memory['percent']}% used")
+        else:
+            lines.append("RAM: psutil not available")
+
+        output = "\n".join(lines)
+        return {"ok": True, "message": "Monitor snapshot ready", "output": output}
+
+    def _memory(self):
+        data = self.memory.read()
+        if not data:
+            return {"ok": True, "message": "Memory is empty", "output": "Memory is empty"}
+
+        output = "\n".join(f"{key}: {value}" for key, value in data.items())
+        return {"ok": True, "message": "Memory loaded", "output": output}
+
+    def _logs(self):
+        try:
+            with open("data/logs/system.log", "r") as file:
+                lines = file.readlines()[-20:]
+        except FileNotFoundError:
+            return {"ok": True, "message": "No logs yet", "output": "No logs yet"}
+
+        output = "".join(lines).strip() or "No logs yet"
+        return {"ok": True, "message": "Logs loaded", "output": output}
 
     def _normalize_result(self, result):
         if result is None:
